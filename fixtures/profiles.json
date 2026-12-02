@@ -60,6 +60,9 @@
       "privateOutputs": [
         "headphone-l",
         "rear-screen"
+      ],
+      "initialGroupConsent": [
+        "shared-audio"
       ]
     },
     "guest-r": {
