@@ -1,0 +1,8 @@
+{"deliveryId":"d01","receivedAtMs":19500,"frame":{"source":"cabin","boot":"c1","seq":5,"kind":"route-applied","observedAtMs":19000,"payload":{"session":"movie-l","seat":"rear-left","output":"shared-audio","request":"req-old","offsetMs":8000}}}
+{"deliveryId":"d02","receivedAtMs":29000,"frame":{"source":"nav","boot":"nav1","seq":1,"kind":"guidance-request","observedAtMs":28000,"payload":{"deadlineMs":34000,"outputs":["front-tweeter","shared-audio"]}}}
+{"deliveryId":"d03","receivedAtMs":30700,"frame":{"source":"seat-array","boot":"sa1","seq":8,"kind":"seat-move","observedAtMs":30500,"payload":{"passenger":"guest-l","from":"rear-left","to":"rear-right","trip":"trip-39"}}}
+{"deliveryId":"d04","receivedAtMs":30800,"frame":{"source":"seat-array","boot":"sa1","seq":9,"kind":"seat-move","observedAtMs":30500,"payload":{"passenger":"guest-r","from":"rear-right","to":"rear-left","trip":"trip-39"}}}
+{"deliveryId":"d06","receivedAtMs":32200,"frame":{"source":"headphone-r","boot":"hr1","seq":1,"kind":"output-ready","observedAtMs":32000,"payload":{"seat":"rear-right","device":"headphone-r","exclusive":true}}}
+{"deliveryId":"d07","receivedAtMs":33500,"frame":{"source":"cabin","boot":"c2","seq":1,"kind":"controller-restart","observedAtMs":33000,"payload":{"knownApplied":[]}}}
+{"deliveryId":"d05","receivedAtMs":46000,"frame":{"source":"bluetooth","boot":"bt1","seq":15,"kind":"still-paired","observedAtMs":31000,"payload":{"session":"movie-l","oldSeat":"rear-left"}}}
+{"deliveryId":"retry-d01","receivedAtMs":51000,"frame":{"source":"cabin","boot":"c1","seq":5,"kind":"route-applied","observedAtMs":19000,"payload":{"session":"movie-l","seat":"rear-left","output":"shared-audio","request":"req-old","offsetMs":8000}}}

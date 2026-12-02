@@ -1,0 +1,72 @@
+{
+  "layouts": {
+    "R3": {
+      "zones": {
+        "front": [
+          "front-tweeter",
+          "shared-audio"
+        ],
+        "rear-left": [
+          "rear-screen",
+          "shared-audio",
+          "headphone-l"
+        ],
+        "rear-right": [
+          "rear-screen",
+          "shared-audio",
+          "headphone-r"
+        ]
+      },
+      "exclusive": [
+        "rear-screen",
+        "shared-audio",
+        "headphone-l",
+        "headphone-r"
+      ]
+    },
+    "R4": {
+      "zones": {
+        "front": [
+          "shared-audio"
+        ],
+        "rear-left": [
+          "rear-screen",
+          "headphone-l"
+        ],
+        "rear-right": [
+          "rear-screen"
+        ]
+      },
+      "exclusive": [
+        "rear-screen",
+        "shared-audio",
+        "headphone-l"
+      ]
+    }
+  },
+  "trip": {
+    "id": "trip-39",
+    "layout": "R3",
+    "startsAtMs": 0,
+    "endsAtMs": 240000
+  },
+  "principals": {
+    "driver": {
+      "seat": "front",
+      "nav": true
+    },
+    "guest-l": {
+      "seat": "rear-left",
+      "privateOutputs": [
+        "headphone-l",
+        "rear-screen"
+      ]
+    },
+    "guest-r": {
+      "seat": "rear-right",
+      "privateOutputs": [
+        "headphone-r"
+      ]
+    }
+  }
+}
