@@ -1,0 +1,47 @@
+{
+  "id": "trip-77",
+  "vehicleModel": "shuttle-van",
+  "layoutId": "R4",
+  "startsAtMs": 0,
+  "endsAtMs": 360000,
+  "credentialScheme": {
+    "note": "接驳行程：绑定乘员与访客混合，末排只能做访客",
+    "bound": "trip:<tripId>:seat:<seatId>:person:<personId>",
+    "guest": "trip:<tripId>:seat:<seatId>:visitor"
+  },
+  "people": [
+    {
+      "id": "shuttle-driver",
+      "label": "接驳驾驶员",
+      "boundSeat": "front",
+      "credential": "trip:trip-77:seat:front:person:shuttle-driver",
+      "navOperator": true,
+      "consents": { "shared-audio": ["cabin"] }
+    },
+    {
+      "id": "rider-a",
+      "label": "固定乘客甲",
+      "boundSeat": "rear-left",
+      "credential": "trip:trip-77:seat:rear-left:person:rider-a",
+      "privateOutputs": ["headphone-l", "rear-screen"],
+      "consents": {}
+    },
+    {
+      "id": "rider-b",
+      "label": "固定乘客乙",
+      "boundSeat": "rear-right",
+      "credential": "trip:trip-77:seat:rear-right:person:rider-b",
+      "privateOutputs": ["rear-screen"],
+      "consents": {}
+    }
+  ],
+  "guestPasses": {
+    "rear-left": "trip:trip-77:seat:rear-left:visitor",
+    "rear-right": "trip:trip-77:seat:rear-right:visitor",
+    "rear-bench": "trip:trip-77:seat:rear-bench:visitor",
+    "front": "trip:trip-77:seat:front:visitor"
+  },
+  "initialGroupConsent": {
+    "shared-audio": ["shuttle-driver"]
+  }
+}

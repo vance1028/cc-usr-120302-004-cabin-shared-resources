@@ -1,0 +1,37 @@
+{
+  "vehicleModel": "family-suv",
+  "layoutId": "R3",
+  "description": "家庭SUV：前排导航屏与高音单元、后排共享屏、全车共享音频通道、两副私人蓝牙耳机",
+  "devices": [
+    { "id": "hu-front", "frameSource": "nav", "kind": "head-unit", "label": "前排主机", "displays": ["front-display"], "outputs": ["front-tweeter"] },
+    { "id": "amp-cabin", "frameSource": "cabin", "kind": "amplifier", "label": "座舱功放", "outputs": ["shared-audio"] },
+    { "id": "rse-rear", "frameSource": "rse", "kind": "rear-entertainment", "label": "后排娱乐单元", "displays": ["rear-screen"] },
+    { "id": "bt-rear-l", "frameSource": "bt-l", "kind": "bluetooth-gateway", "label": "左后蓝牙网关", "outputs": ["headphone-l"] },
+    { "id": "bt-rear-r", "frameSource": "headphone-r", "kind": "bluetooth-gateway", "label": "右后蓝牙网关", "outputs": ["headphone-r"] }
+  ],
+  "seats": [
+    { "id": "front", "label": "前排导航席", "zone": "front" },
+    { "id": "rear-left", "label": "后排左席", "zone": "rear-left" },
+    { "id": "rear-right", "label": "后排右席", "zone": "rear-right" }
+  ],
+  "displays": [
+    { "id": "front-display", "label": "前排导航屏", "scope": "zone", "zone": "front", "uses": ["navigation", "mirror"], "seats": ["front"], "device": "hu-front" },
+    { "id": "rear-screen", "label": "后排共享屏", "scope": "zone", "zone": "rear", "uses": ["video", "mirror"], "seats": ["rear-left", "rear-right"], "device": "rse-rear" }
+  ],
+  "outputs": [
+    { "id": "front-tweeter", "label": "前排高音单元", "type": "speaker", "exclusive": false, "scope": "zone", "seats": ["front"], "device": "hu-front" },
+    { "id": "shared-audio", "label": "全车共享音频通道", "type": "speaker", "exclusive": true, "scope": "cabin", "seats": ["front", "rear-left", "rear-right"], "device": "amp-cabin" },
+    { "id": "headphone-l", "label": "左后私人耳机", "type": "headphone", "exclusive": true, "scope": "private", "seats": ["rear-left"], "device": "bt-rear-l" },
+    { "id": "headphone-r", "label": "右后私人耳机", "type": "headphone", "exclusive": true, "scope": "private", "seats": ["rear-right"], "device": "bt-rear-r" }
+  ],
+  "routing": {
+    "neverAutoWiden": true,
+    "protectedKinds": ["navigation"],
+    "navigation": {
+      "candidateOutputs": ["front-tweeter", "shared-audio"],
+      "deadlineDefaultMs": 6000
+    },
+    "nonExclusiveMix": ["front-tweeter"],
+    "reservationTtlMs": 900000
+  }
+}

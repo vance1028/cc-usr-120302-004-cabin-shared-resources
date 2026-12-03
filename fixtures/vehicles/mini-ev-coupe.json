@@ -1,0 +1,31 @@
+{
+  "vehicleModel": "mini-ev-coupe",
+  "layoutId": "R5",
+  "description": "双门微型电动车：只有两个座席、一块联屏和一副共享耳机，用于验证新车型只靠数据接入",
+  "devices": [
+    { "id": "hu-main", "frameSource": "nav", "kind": "head-unit", "label": "联屏主机", "displays": ["wide-display"], "outputs": ["front-tweeter", "shared-audio"] },
+    { "id": "bt-gateway", "frameSource": "bt-l", "kind": "bluetooth-gateway", "label": "蓝牙网关", "outputs": ["headphone-shared"] }
+  ],
+  "seats": [
+    { "id": "front", "label": "驾驶席", "zone": "front" },
+    { "id": "rear", "label": "副驾席", "zone": "rear" }
+  ],
+  "displays": [
+    { "id": "wide-display", "label": "横贯联屏", "scope": "zone", "zone": "cabin", "uses": ["navigation", "video", "mirror"], "seats": ["front", "rear"], "device": "hu-main" }
+  ],
+  "outputs": [
+    { "id": "front-tweeter", "label": "前排高音单元", "type": "speaker", "exclusive": false, "scope": "zone", "seats": ["front"], "device": "hu-main" },
+    { "id": "shared-audio", "label": "车内共享音频", "type": "speaker", "exclusive": true, "scope": "cabin", "seats": ["front", "rear"], "device": "hu-main" },
+    { "id": "headphone-shared", "label": "共用蓝牙耳机", "type": "headphone", "exclusive": true, "scope": "private", "seats": ["front", "rear"], "device": "bt-gateway" }
+  ],
+  "routing": {
+    "neverAutoWiden": true,
+    "protectedKinds": ["navigation"],
+    "navigation": {
+      "candidateOutputs": ["front-tweeter", "shared-audio"],
+      "deadlineDefaultMs": 6000
+    },
+    "nonExclusiveMix": ["front-tweeter"],
+    "reservationTtlMs": 300000
+  }
+}

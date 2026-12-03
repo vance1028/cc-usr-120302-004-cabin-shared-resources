@@ -1,0 +1,37 @@
+{
+  "id": "trip-88",
+  "vehicleModel": "mini-ev-coupe",
+  "layoutId": "R5",
+  "startsAtMs": 0,
+  "endsAtMs": 180000,
+  "credentialScheme": {
+    "note": "微型车双人行程",
+    "bound": "trip:<tripId>:seat:<seatId>:person:<personId>",
+    "guest": "trip:<tripId>:seat:<seatId>:visitor"
+  },
+  "people": [
+    {
+      "id": "ev-driver",
+      "label": "微型车驾驶员",
+      "boundSeat": "front",
+      "credential": "trip:trip-88:seat:front:person:ev-driver",
+      "navOperator": true,
+      "consents": { "shared-audio": ["cabin"] }
+    },
+    {
+      "id": "ev-pal",
+      "label": "同行友人",
+      "boundSeat": "rear",
+      "credential": "trip:trip-88:seat:rear:person:ev-pal",
+      "privateOutputs": ["headphone-shared", "wide-display"],
+      "consents": {}
+    }
+  ],
+  "guestPasses": {
+    "front": "trip:trip-88:seat:front:visitor",
+    "rear": "trip:trip-88:seat:rear:visitor"
+  },
+  "initialGroupConsent": {
+    "shared-audio": ["ev-driver"]
+  }
+}

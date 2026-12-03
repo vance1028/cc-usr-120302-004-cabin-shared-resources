@@ -1,0 +1,34 @@
+{
+  "vehicleModel": "shuttle-van",
+  "layoutId": "R4",
+  "description": "接驳面包车：后排仅左席有私人耳机，共享音频不向后排开放，末排长条席无专属屏幕",
+  "devices": [
+    { "id": "hu-front", "frameSource": "nav", "kind": "head-unit", "label": "前排主机", "displays": ["front-display"], "outputs": ["shared-audio"] },
+    { "id": "rse-rear", "frameSource": "rse", "kind": "rear-entertainment", "label": "后排娱乐单元", "displays": ["rear-screen"] },
+    { "id": "bt-rear-l", "frameSource": "bt-l", "kind": "bluetooth-gateway", "label": "左后蓝牙网关", "outputs": ["headphone-l"] }
+  ],
+  "seats": [
+    { "id": "front", "label": "前排导航席", "zone": "front" },
+    { "id": "rear-left", "label": "后排左席", "zone": "rear-left" },
+    { "id": "rear-right", "label": "后排右席", "zone": "rear-right" },
+    { "id": "rear-bench", "label": "末排长条席", "zone": "rear-bench" }
+  ],
+  "displays": [
+    { "id": "front-display", "label": "前排导航屏", "scope": "zone", "zone": "front", "uses": ["navigation", "mirror"], "seats": ["front"], "device": "hu-front" },
+    { "id": "rear-screen", "label": "后排共享屏", "scope": "zone", "zone": "rear", "uses": ["video", "mirror"], "seats": ["rear-left", "rear-right"], "device": "rse-rear" }
+  ],
+  "outputs": [
+    { "id": "shared-audio", "label": "全车共享音频通道（仅前排可及）", "type": "speaker", "exclusive": true, "scope": "cabin", "seats": ["front"], "device": "hu-front" },
+    { "id": "headphone-l", "label": "左后私人耳机", "type": "headphone", "exclusive": true, "scope": "private", "seats": ["rear-left"], "device": "bt-rear-l" }
+  ],
+  "routing": {
+    "neverAutoWiden": true,
+    "protectedKinds": ["navigation"],
+    "navigation": {
+      "candidateOutputs": ["shared-audio"],
+      "deadlineDefaultMs": 6000
+    },
+    "nonExclusiveMix": [],
+    "reservationTtlMs": 600000
+  }
+}

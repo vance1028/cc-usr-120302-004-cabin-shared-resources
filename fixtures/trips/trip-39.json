@@ -1,0 +1,46 @@
+{
+  "id": "trip-39",
+  "vehicleModel": "family-suv",
+  "layoutId": "R3",
+  "startsAtMs": 0,
+  "endsAtMs": 240000,
+  "credentialScheme": {
+    "note": "凭据仅用于本地演练，真实系统应由身份服务签发",
+    "bound": "trip:<tripId>:seat:<seatId>:person:<personId>",
+    "guest": "trip:<tripId>:seat:<seatId>:visitor"
+  },
+  "people": [
+    {
+      "id": "driver",
+      "label": "驾驶员",
+      "boundSeat": "front",
+      "credential": "trip:trip-39:seat:front:person:driver",
+      "navOperator": true,
+      "consents": { "shared-audio": ["zone"] }
+    },
+    {
+      "id": "guest-l",
+      "label": "左后乘员",
+      "boundSeat": "rear-left",
+      "credential": "trip:trip-39:seat:rear-left:person:guest-l",
+      "privateOutputs": ["headphone-l", "rear-screen"],
+      "consents": { "shared-audio": ["cabin"] }
+    },
+    {
+      "id": "guest-r",
+      "label": "右后乘员",
+      "boundSeat": "rear-right",
+      "credential": "trip:trip-39:seat:rear-right:person:guest-r",
+      "privateOutputs": ["headphone-r"],
+      "consents": {}
+    }
+  ],
+  "guestPasses": {
+    "rear-left": "trip:trip-39:seat:rear-left:visitor",
+    "rear-right": "trip:trip-39:seat:rear-right:visitor",
+    "front": "trip:trip-39:seat:front:visitor"
+  },
+  "initialGroupConsent": {
+    "shared-audio": ["driver", "guest-l"]
+  }
+}
